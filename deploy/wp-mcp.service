@@ -1,0 +1,26 @@
+[Unit]
+Description=Multi-site WordPress MCP Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/wp-mcp-server
+EnvironmentFile=/opt/wp-mcp-server/.env
+ExecStart=/opt/wp-mcp-server/.venv/bin/python -m wp_mcp.app
+Restart=always
+RestartSec=5s
+
+# Memory safety on Oracle Free Tier (1 GB RAM instance)
+MemoryAccounting=true
+MemoryMax=150M
+
+# Security sandboxing
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
